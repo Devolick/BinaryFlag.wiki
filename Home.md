@@ -13,11 +13,11 @@ _CREATE assembly BinaryFlag FROM 'C:\Your_Path\BinaryFlag.dll';_
 _GO_
 
 _CREATE FUNCTION dbo.HasBinaryFlag(@index INT, @binary VARBINARY(MAX)) RETURNS BIT_
-_AS EXTERNAL name BinaryFlag.[BinaryFlag.Functions.BinaryFlag].HasBinaryFlag;_
+_AS EXTERNAL name BinaryFlag.[BinaryFlag.Functions.BinaryFlag].SQLHasBinaryFlag;_
 _GO_
 
 _CREATE FUNCTION dbo.SetBinaryFlag(@index INT, @flag BIT, @binary VARBINARY(MAX)) RETURNS VARBINARY(MAX)_
-_AS EXTERNAL name BinaryFlag.[BinaryFlag.Functions.BinaryFlag].SetBinaryFlag;_
+_AS EXTERNAL name BinaryFlag.[BinaryFlag.Functions.BinaryFlag]SQL.SetBinaryFlag;_
 _GO_
 
 To update the library, you must use ` ALTER assembly `. If you decide to delete the library, you will need to remove all functions first, after which it will be available for deletion.
