@@ -1,0 +1,20 @@
+# Welcome to the BinaryFlag wiki!
+
+Here I had create small code for big binary data to set and check for flag. I work like bitwise with Int32 type. Flag length can be work with int max value for BitArray. You can get information for detail with how to create your own library for SQL Management Studio by following this [link](https://docs.microsoft.com/en-us/sql/relational-databases/clr-integration-database-objects-user-defined-functions/clr-user-defined-functions?view=sql-server-2017).
+
+In order to install the library in your SQL Management Studio, you need to build the library into the Release assembly. It is important to understand that for importing it is necessary that the library be on the right machine, and not over the network or LAN, in order to indicate the full physical path.
+
+**Import SQL**
+
+_CREATE assembly BinaryFlag FROM 'C:\Your_Path\BinaryFlag.dll';_
+_GO_
+
+_CREATE FUNCTION dbo.HasBinaryFlag(@index INT, @binary VARBINARY(MAX)) RETURNS BIT_
+_AS EXTERNAL name BinaryFlag.[BinaryFlag.Functions.BinaryFlag].HasBinaryFlag;_
+_GO_
+
+_CREATE FUNCTION dbo.SetBinaryFlag(@index INT, @flag BIT, @binary VARBINARY(MAX)) RETURNS VARBINARY(MAX)_
+_AS EXTERNAL name BinaryFlag.[BinaryFlag.Functions.BinaryFlag].SetBinaryFlag;_
+_GO_
+
+To update the library, you must use ` ALTER assembly `. If you decide to delete the library, you will need to remove all functions first, after which it will be available for deletion.
