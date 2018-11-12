@@ -4,6 +4,9 @@ Here I had create small code for big binary data to set and check for flag. I wo
 
 In order to install the library in your SQL Management Studio, you need to build the library into the Release assembly. It is important to understand that for importing it is necessary that the library be on the right machine, and not over the network or LAN, in order to indicate the full physical path.
 
+**Important**
+to enable clr in SQL Management Studio [link](https://docs.microsoft.com/en-us/sql/relational-databases/clr-integration/clr-integration-enabling?view=sql-server-2017).
+
 **Import SQL**
 
 _CREATE assembly BinaryFlag FROM 'C:\Your_Path\BinaryFlag.dll';_
