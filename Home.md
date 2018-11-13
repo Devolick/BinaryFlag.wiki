@@ -20,8 +20,8 @@ _CREATE FUNCTION dbo.SetBinaryFlag(@index INT, @flag BIT, @binary VARBINARY(MAX)
 _AS EXTERNAL name BinaryFlag.[BinaryFlag.Functions.BinaryFlag].SQLSetBinaryFlag;_
 _GO_
 
-_CREATE FUNCTION dbo.ViewBinaryIndexes(@binary VARBINARY(MAX), @separator NVARCHAR(MAX)) RETURNS NVARCHAR(MAX)_
-_AS EXTERNAL name BinaryFlag.[BinaryFlag.Functions.BinaryFlag].SQLViewBinaryIndexes;_
+_CREATE FUNCTION dbo.FindBinaryIndexes(@binary VARBINARY(MAX), @separator NVARCHAR(MAX)) RETURNS NVARCHAR(MAX)_
+_AS EXTERNAL name BinaryFlag.[BinaryFlag.Functions.BinaryFlag].SQLFindBinaryIndexes;_
 _GO_
 
 To update the library, you must use ` ALTER assembly `. If you decide to delete the library, you will need to remove all functions first, after which it will be available for deletion.
