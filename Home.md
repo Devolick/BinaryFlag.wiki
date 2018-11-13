@@ -17,7 +17,7 @@ _AS EXTERNAL name BinaryFlag.[BinaryFlag.Functions.BinaryFlag].SQLHasBinaryFlag;
 _GO_
 
 _CREATE FUNCTION dbo.SetBinaryFlag(@index INT, @flag BIT, @binary VARBINARY(MAX)) RETURNS VARBINARY(MAX)_
-_AS EXTERNAL name BinaryFlag.[BinaryFlag.Functions.BinaryFlag]SQL.SetBinaryFlag;_
+_AS EXTERNAL name BinaryFlag.[BinaryFlag.Functions.BinaryFlag].SQLSetBinaryFlag;_
 _GO_
 
 To update the library, you must use ` ALTER assembly `. If you decide to delete the library, you will need to remove all functions first, after which it will be available for deletion.
