@@ -20,4 +20,18 @@ _CREATE FUNCTION dbo.SetBinaryFlag(@index INT, @flag BIT, @binary VARBINARY(MAX)
 _AS EXTERNAL name BinaryFlag.[BinaryFlag.Functions.BinaryFlag].SQLSetBinaryFlag;_
 _GO_
 
+_CREATE FUNCTION dbo.ViewBinaryIndexes(@binary VARBINARY(MAX), @separator NVARCHAR(MAX)) RETURNS NVARCHAR(MAX)_
+_AS EXTERNAL name BinaryFlag.[BinaryFlag.Functions.BinaryFlag].SQLViewBinaryIndexes;_
+_GO_
+
 To update the library, you must use ` ALTER assembly `. If you decide to delete the library, you will need to remove all functions first, after which it will be available for deletion.
+
+## C# Methods
+
+SetBinaryFlag - _Sets the flag to the specified index. Using this method, you can create biner data with a flag. Equally important is the parameter cleanTail which by default is true, and this help to cuts unnecessary zeros data from the binary data._
+
+HasBinaryFlag - _This method allows you to check whether the flag is set (true)._
+
+FindBinaryIndexes - _This method allows you to find all the indices in binary data._
+
+MarkBinaryIndexes - _This method allows you to create binary data from a collection of indexes._
