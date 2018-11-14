@@ -28,6 +28,12 @@ select *
 from MyBinaryTable
 where dbo.HasBinaryFlag(32,mybinary) = 1
 
+### Create Binary
+
+update MyBinaryTable
+set mybinary = dbo.CreateBinaryIndexes('32,44,209,405',',')
+where name = 'dzmitry'
+
 ### Print Indexes
 
 declare @indexes nvarchar(max) = '';
