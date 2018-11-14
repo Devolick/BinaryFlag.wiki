@@ -9,20 +9,24 @@ to enable clr in SQL Management Studio [link](https://docs.microsoft.com/en-us/s
 
 **Import SQL**
 
-_CREATE assembly BinaryFlag FROM 'C:\Your_Path\BinaryFlag.dll';_
-_GO_
+CREATE ASSEMBLY BinaryFlag FROM 'C:\Your_Path\BinaryFlag.dll';
+GO
 
-_CREATE FUNCTION dbo.HasBinaryFlag(@index INT, @binary VARBINARY(MAX)) RETURNS BIT_
-_AS EXTERNAL name BinaryFlag.[BinaryFlag.Functions.BinaryFlag].SQLHasBinaryFlag;_
-_GO_
+CREATE FUNCTION dbo.HasBinaryFlag(@index INT, @binary VARBINARY(MAX)) RETURNS BIT
+AS EXTERNAL name BinaryFlag.[BinaryFlag.Functions.BinaryFlag].SQLHasBinaryFlag;
+GO
 
-_CREATE FUNCTION dbo.SetBinaryFlag(@index INT, @flag BIT, @binary VARBINARY(MAX)) RETURNS VARBINARY(MAX)_
-_AS EXTERNAL name BinaryFlag.[BinaryFlag.Functions.BinaryFlag].SQLSetBinaryFlag;_
-_GO_
+CREATE FUNCTION dbo.SetBinaryFlag(@index INT, @flag BIT, @binary VARBINARY(MAX)) RETURNS VARBINARY(MAX)
+AS EXTERNAL name BinaryFlag.[BinaryFlag.Functions.BinaryFlag].SQLSetBinaryFlag;
+GO
 
-_CREATE FUNCTION dbo.FindBinaryIndexes(@binary VARBINARY(MAX), @separator NVARCHAR(MAX)) RETURNS NVARCHAR(MAX)_
-_AS EXTERNAL name BinaryFlag.[BinaryFlag.Functions.BinaryFlag].SQLFindBinaryIndexes;_
-_GO_
+CREATE FUNCTION dbo.FindBinaryIndexes(@binary VARBINARY(MAX), @separator NVARCHAR(MAX)) RETURNS NVARCHAR(MAX)
+AS EXTERNAL name BinaryFlag.[BinaryFlag.Functions.BinaryFlag].SQLFindBinaryIndexes;
+GO
+
+CREATE FUNCTION dbo.CreateBinaryIndexes(@separatedIndexes NVARCHAR(MAX), @separator NVARCHAR(MAX)) RETURNS VARBINARY(MAX)
+AS EXTERNAL name BinaryFlag.[BinaryFlag.Functions.BinaryFlag].SQLCreateBinaryIndexes;
+GO
 
 To update the library, you must use ` ALTER assembly `. If you decide to delete the library, you will need to remove all functions first, after which it will be available for deletion.
 
@@ -34,4 +38,4 @@ HasBinaryFlag - _This method allows you to check whether the flag is set (true).
 
 FindBinaryIndexes - _This method allows you to find all the indices in binary data._
 
-MarkBinaryIndexes - _This method allows you to create binary data from a collection of indexes._
+CreateBinaryIndexes - _This method allows you to create binary data from a collection of indexes._
