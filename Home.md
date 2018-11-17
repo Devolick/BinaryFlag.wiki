@@ -1,5 +1,7 @@
 # Welcome to the BinaryFlag wiki!
 
+**.NET 3.5 minimum**
+
 Here I had create small code for big binary data to set and check for flag. I work like bitwise with Int32 type. Flag length can be work with int max value for BitArray. You can get information for detail with how to create your own library for SQL Management Studio by following this [link](https://docs.microsoft.com/en-us/sql/relational-databases/clr-integration-database-objects-user-defined-functions/clr-user-defined-functions?view=sql-server-2017).
 
 In order to install the library in your SQL Management Studio, you need to build the library into the Release assembly. It is important to understand that for importing it is necessary that the library be on the right machine, and not over the network or LAN, in order to indicate the full physical path.
