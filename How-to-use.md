@@ -22,7 +22,7 @@ update MyBinaryTable
 set mybinary = dbo.SetBinaryFlag(32,1,mybinary)
 where name = 'dzmitry'
 
-### Select Flag
+### Check Flag
 
 select * 
 from MyBinaryTable
