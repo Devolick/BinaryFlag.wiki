@@ -1,6 +1,6 @@
 # Welcome to the BinaryFlag wiki!
 
-**.NET 4.5.2 minimum**
+**.NET 3.5 minimum**
 
 Here I had create small code for big binary data to set and check for flag. I work like bitwise with Int32 type. Flag length can be work with int max value for BitArray. You can get information for detail with how to create your own library for SQL Management Studio by following this [link](https://docs.microsoft.com/en-us/sql/relational-databases/clr-integration-database-objects-user-defined-functions/clr-user-defined-functions?view=sql-server-2017).
 
@@ -15,19 +15,19 @@ CREATE ASSEMBLY BinaryFlag FROM 'C:\Your_Path\BinaryFlag.dll';
 GO
 
 CREATE FUNCTION dbo.HasBinaryFlag(@index INT, @binary VARBINARY(MAX)) RETURNS BIT
-AS EXTERNAL name BinaryFlag.[BinaryFlag.Functions.BinaryFlag].SQLHasBinaryFlag;
+AS EXTERNAL name BinaryFlag.[BinaryFlag.Functions.BinaryFunctions].SQLHasBinaryFlag;
 GO
 
 CREATE FUNCTION dbo.SetBinaryFlag(@index INT, @flag BIT, @binary VARBINARY(MAX)) RETURNS VARBINARY(MAX)
-AS EXTERNAL name BinaryFlag.[BinaryFlag.Functions.BinaryFlag].SQLSetBinaryFlag;
+AS EXTERNAL name BinaryFlag.[BinaryFlag.Functions.BinaryFunctions].SQLSetBinaryFlag;
 GO
 
 CREATE FUNCTION dbo.FindBinaryIndexes(@binary VARBINARY(MAX), @separator NVARCHAR(MAX)) RETURNS NVARCHAR(MAX)
-AS EXTERNAL name BinaryFlag.[BinaryFlag.Functions.BinaryFlag].SQLFindBinaryIndexes;
+AS EXTERNAL name BinaryFlag.[BinaryFlag.Functions.BinaryFunctions].SQLFindBinaryIndexes;
 GO
 
 CREATE FUNCTION dbo.CreateBinaryIndexes(@separatedIndexes NVARCHAR(MAX), @separator NVARCHAR(MAX)) RETURNS VARBINARY(MAX)
-AS EXTERNAL name BinaryFlag.[BinaryFlag.Functions.BinaryFlag].SQLCreateBinaryIndexes;
+AS EXTERNAL name BinaryFlag.[BinaryFlag.Functions.BinaryFunctions].SQLCreateBinaryIndexes;
 GO
 
 To update the library, you must use ` ALTER assembly `. If you decide to delete the library, you will need to remove all functions first, after which it will be available for deletion.
