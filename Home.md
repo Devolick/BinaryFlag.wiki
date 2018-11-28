@@ -15,19 +15,19 @@ CREATE ASSEMBLY BinaryFlag FROM 'C:\Your_Path\BinaryFlag.dll';
 GO
 
 CREATE FUNCTION dbo.HasBinaryFlag(@index INT, @binary VARBINARY(MAX)) RETURNS BIT
-AS EXTERNAL name BinaryFlag.[BinaryFlag.Functions.BinaryFunctions].SQLHasBinaryFlag;
+AS EXTERNAL name BinaryFlag.[BinaryFlag.NET.Functions.BinaryFunctions].SQLHasBinaryFlag;
 GO
 
 CREATE FUNCTION dbo.SetBinaryFlag(@index INT, @flag BIT, @binary VARBINARY(MAX)) RETURNS VARBINARY(MAX)
-AS EXTERNAL name BinaryFlag.[BinaryFlag.Functions.BinaryFunctions].SQLSetBinaryFlag;
+AS EXTERNAL name BinaryFlag.[BinaryFlag.NET.Functions.BinaryFunctions].SQLSetBinaryFlag;
 GO
 
 CREATE FUNCTION dbo.FindBinaryIndexes(@binary VARBINARY(MAX), @separator NVARCHAR(MAX)) RETURNS NVARCHAR(MAX)
-AS EXTERNAL name BinaryFlag.[BinaryFlag.Functions.BinaryFunctions].SQLFindBinaryIndexes;
+AS EXTERNAL name BinaryFlag.[BinaryFlag.NET.Functions.BinaryFunctions].SQLFindBinaryIndexes;
 GO
 
 CREATE FUNCTION dbo.CreateBinaryIndexes(@separatedIndexes NVARCHAR(MAX), @separator NVARCHAR(MAX)) RETURNS VARBINARY(MAX)
-AS EXTERNAL name BinaryFlag.[BinaryFlag.Functions.BinaryFunctions].SQLCreateBinaryIndexes;
+AS EXTERNAL name BinaryFlag.[BinaryFlag.NET.Functions.BinaryFunctions].SQLCreateBinaryIndexes;
 GO
 
 To update the library, you must use ` ALTER assembly `. If you decide to delete the library, you will need to remove all functions first, after which it will be available for deletion.
