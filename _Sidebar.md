@@ -1,1 +1,0 @@
-[Donate](https://www.paypal.me/devolick/1)
